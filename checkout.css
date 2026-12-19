@@ -1,0 +1,1357 @@
+/**
+ * Файл: assets/css/checkout.css
+ * Назначение: Стили корзины (woocommerce/cart/cart.php) и оформления заказа (woocommerce/checkout/form-checkout.php):
+ * взаимоисключающие чекбоксы «Самовывоз из магазина» и «Нужна доставка» (СДЭК),
+ * контейнер виджета ПВЗ СДЭК, карта самовывоза Яндекса и итоговая сводка заказа.
+ * Подключается: Через wp_enqueue_style('mars2-checkout') в functions.php.
+ */
+
+/* ==========================================================================
+   КОРЗИНА (CART)
+   ========================================================================== */
+
+.mars-cart-layout {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.mars-cart-form {
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-cart-item {
+	display: grid;
+	grid-template-columns: 80px 1fr auto;
+	gap: 12px;
+	padding: 14px 16px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	align-items: center;
+}
+
+.mars-cart-item__thumb {
+	background-color: var(--mars-card-gray);
+	border: var(--mars-border-width) solid var(--mars-border);
+	aspect-ratio: 3 / 3.6;
+	overflow: hidden;
+}
+
+.mars-cart-item__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.mars-cart-item__title {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	margin-bottom: 4px;
+}
+
+.mars-cart-item__meta {
+	font-size: 0.75rem;
+	color: var(--mars-text-muted);
+}
+
+.mars-cart-item__qty input.qty {
+	width: 56px;
+	height: 34px;
+	text-align: center;
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-weight: 700;
+}
+
+.mars-cart-item__subtotal {
+	font-weight: 700;
+	font-size: 0.875rem;
+}
+
+.mars-cart-item__remove-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 1rem;
+}
+
+.mars-cart-item__remove-btn:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-cart-actions {
+	padding: 16px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.mars-cart-coupon {
+	display: flex;
+	gap: 8px;
+}
+
+.mars-cart-collaterals {
+	padding: 20px 16px;
+}
+
+.mars-cart-collaterals .cart_totals h2 {
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	margin-bottom: 12px;
+}
+
+.mars-cart-collaterals table.shop_table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 16px;
+}
+
+.mars-cart-collaterals table.shop_table th,
+.mars-cart-collaterals table.shop_table td {
+	padding: 10px 0;
+	border-bottom: var(--mars-border-width) solid var(--mars-border-light);
+	font-size: 0.8125rem;
+	text-align: left;
+}
+
+.mars-cart-collaterals table.shop_table td {
+	text-align: right;
+	font-weight: 700;
+}
+
+.mars-cart-collaterals .checkout-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 12px 16px;
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.mars-cart-collaterals .checkout-button:hover {
+	background-color: var(--mars-white);
+	color: var(--mars-text);
+}
+
+/* ==========================================================================
+   ОФОРМЛЕНИЕ ЗАКАЗА (CHECKOUT) И ИНТЕГРАТОР СДЭК / САМОВЫВОЗ
+   ========================================================================== */
+
+.mars-checkout-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.mars-checkout-left {
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-checkout-section {
+	padding: 20px 16px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-checkout-section:last-child {
+	border-bottom: 0;
+}
+
+.mars-checkout-section .mars-section-title {
+	margin-bottom: 16px;
+}
+
+/* Стандартные поля WooCommerce внутри оформления заказа */
+.mars-checkout-billing .form-row,
+.mars-checkout-shipping-extra .form-row {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.mars-checkout-billing label,
+.mars-checkout-shipping-extra label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.mars-checkout-billing input.input-text,
+.mars-checkout-billing select,
+.mars-checkout-billing textarea,
+.mars-checkout-shipping-extra input.input-text,
+.mars-checkout-shipping-extra select {
+	width: 100%;
+	padding: 10px 12px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-white);
+	font-size: 0.875rem;
+}
+
+/* Взаимоисключающие чекбоксы «Самовывоз из магазина» и «Нужна доставка» */
+.mars-delivery-toggles {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 10px;
+	margin-bottom: 16px;
+}
+
+.mars-delivery-toggle {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	cursor: pointer;
+	background-color: var(--mars-white);
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-delivery-toggle.is-active {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-delivery-toggle input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	margin-top: 2px;
+	accent-color: var(--mars-accent-blue);
+}
+
+.mars-delivery-toggle__box {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.mars-delivery-toggle__box strong {
+	font-size: 0.8125rem;
+	text-transform: uppercase;
+}
+
+.mars-delivery-toggle__box span {
+	font-size: 0.75rem;
+	opacity: 0.8;
+}
+
+.mars-delivery-panel[hidden] {
+	display: none;
+}
+
+.mars-pickup-info {
+	padding: 12px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-surface-gray);
+	margin-bottom: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 0.8125rem;
+}
+
+/* Виджет карты ПВЗ СДЭК */
+.mars-cdek-widget-box {
+	border: var(--mars-border-width) solid var(--mars-border);
+	margin-bottom: 16px;
+}
+
+.mars-cdek-widget-box__head {
+	padding: 10px 12px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-surface-gray);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.mars-cdek-widget-box__canvas {
+	min-height: 260px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-cdek-demo-pvz {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.mars-cdek-fields {
+	padding: 12px;
+}
+
+/* Таблица итогов заказа справа */
+.woocommerce-checkout-review-order-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 16px;
+	font-size: 0.8125rem;
+}
+
+.woocommerce-checkout-review-order-table th,
+.woocommerce-checkout-review-order-table td {
+	padding: 10px 0;
+	border-bottom: var(--mars-border-width) solid var(--mars-border-light);
+	text-align: left;
+}
+
+.woocommerce-checkout-review-order-table td.product-total,
+.woocommerce-checkout-review-order-table tr.cart-subtotal td,
+.woocommerce-checkout-review-order-table tr.fee td,
+.woocommerce-checkout-review-order-table tr.order-total td {
+	text-align: right;
+	font-weight: 700;
+}
+
+.mars-checkout-consent {
+	padding: 14px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-surface-gray);
+	margin: 16px 0;
+}
+
+#place_order {
+	width: 100%;
+	padding: 14px 20px;
+	background-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+#place_order:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+@media (min-width: 768px) {
+	.mars-delivery-toggles {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 1024px) {
+	.mars-cart-layout {
+		grid-template-columns: 1.4fr 0.6fr;
+	}
+
+	.mars-cart-form {
+		border-bottom: 0;
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-checkout-grid {
+		grid-template-columns: 1.25fr 0.75fr;
+	}
+
+	.mars-checkout-left {
+		border-bottom: 0;
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-checkout-section {
+		padding: 24px;
+	}
+}
+
+/* ==========================================================================
+   MARS² CART, DELIVERY CHECK-BAR, CDEK MODAL, SBP TERMINAL & ORDERS
+   ========================================================================== */
+
+.mars-cart-page,
+.mars-thankyou-page {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 24px 20px 60px;
+}
+
+.mars-cart-empty-state {
+	padding: 36px 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 18px;
+}
+
+.mars-cart-empty-state__text {
+	font-size: 0.9rem;
+	color: #0a0a0a;
+	margin: 0;
+}
+
+.mars-cart-layout {
+	display: grid;
+	grid-template-columns: 1fr 420px;
+	gap: 24px;
+	margin-top: 20px;
+	align-items: start;
+}
+
+@media (max-width: 960px) {
+	.mars-cart-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+.mars-cart-items {
+	border: 1px solid #0a0a0a;
+	border-bottom: none;
+}
+
+.mars-cart-item {
+	display: grid;
+	grid-template-columns: 110px 1fr;
+	border-bottom: 1px solid #0a0a0a;
+	background: #ffffff;
+}
+
+.mars-cart-item__media {
+	border-right: 1px solid #0a0a0a;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	background: #f4f4f4;
+}
+
+.mars-cart-item__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.mars-cart-item__body {
+	padding: 14px 16px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.mars-cart-item__top {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.mars-cart-item__title {
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	margin: 0;
+}
+
+.mars-cart-item__title a {
+	color: #0a0a0a;
+	text-decoration: none;
+}
+
+.mars-cart-item__remove {
+	width: 28px;
+	height: 28px;
+	border: 1px solid #0a0a0a;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #0a0a0a;
+	text-decoration: none;
+	font-size: 0.75rem;
+}
+
+.mars-cart-item__remove:hover {
+	background: #0a0a0a;
+	color: #ffffff;
+}
+
+.mars-cart-item__meta {
+	font-size: 0.75rem;
+	color: #666666;
+}
+
+.mars-cart-item__bottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 0.8rem;
+}
+
+/* Чек-бар способа получения */
+.mars-delivery-checkbar {
+	margin-top: 20px;
+	border: 1px solid #0a0a0a;
+	background: #ffffff;
+}
+
+.mars-delivery-checkbar__head {
+	padding: 12px 16px;
+	border-bottom: 1px solid #0a0a0a;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	background: #fafafa;
+}
+
+.mars-delivery-option {
+	display: grid;
+	grid-template-columns: 20px 1fr auto;
+	align-items: center;
+	gap: 14px;
+	padding: 16px;
+	border-bottom: 1px solid #0a0a0a;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.mars-delivery-option:last-of-type {
+	border-bottom: none;
+}
+
+.mars-delivery-option input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.mars-delivery-option__box {
+	width: 18px;
+	height: 18px;
+	border: 1px solid #0a0a0a;
+	display: inline-block;
+	position: relative;
+	background: #ffffff;
+}
+
+.mars-delivery-option.is-selected .mars-delivery-option__box::after {
+	content: "";
+	position: absolute;
+	inset: 3px;
+	background: #0a0a0a;
+}
+
+.mars-delivery-option.is-selected {
+	background: #f6f8ff;
+}
+
+.mars-delivery-option__info {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.mars-delivery-option__info strong {
+	font-size: 0.82rem;
+	text-transform: uppercase;
+}
+
+.mars-delivery-option__info small {
+	font-size: 0.72rem;
+	color: #555555;
+}
+
+.mars-delivery-option__price {
+	font-size: 0.82rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.mars-delivery-checkbar__reopen {
+	padding: 12px 16px;
+	border-top: 1px solid #0a0a0a;
+	background: #ffffff;
+}
+
+/* CART TOTALS / ИТОГ КОРЗИНЫ */
+.mars-cart-totals {
+	border: 1px solid #0a0a0a;
+	background: #ffffff;
+}
+
+.mars-cart-totals__head {
+	padding: 14px 16px;
+	border-bottom: 1px solid #0a0a0a;
+}
+
+.mars-cart-totals__head h2 {
+	margin: 0;
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+}
+
+.mars-cart-totals__table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.mars-cart-totals__table th,
+.mars-cart-totals__table td {
+	padding: 14px 16px;
+	border-bottom: 1px solid #0a0a0a;
+	font-size: 0.82rem;
+	text-align: left;
+}
+
+.mars-cart-totals__table td {
+	text-align: right;
+	font-weight: 700;
+}
+
+.mars-cart-totals__pvz-note {
+	display: block;
+	font-weight: 400;
+	font-size: 0.7rem;
+	color: #555555;
+	margin-top: 4px;
+}
+
+.mars-cart-totals__table tr.order-total th,
+.mars-cart-totals__table tr.order-total td {
+	font-size: 0.95rem;
+	background: #fafafa;
+}
+
+.mars-cart-totals__actions {
+	padding: 16px;
+}
+
+/* Модальное окно карты СДЭК */
+.mars-cdek-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(10, 10, 10, 0.55);
+	z-index: 99998;
+}
+
+.mars-cdek-modal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: min(860px, 95vw);
+	max-height: 90vh;
+	background: #ffffff;
+	border: 1px solid #0a0a0a;
+	z-index: 99999;
+	display: flex;
+	flex-direction: column;
+}
+
+.mars-cdek-modal__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 14px 18px;
+	border-bottom: 1px solid #0a0a0a;
+}
+
+.mars-cdek-modal__kicker {
+	display: block;
+	font-size: 0.65rem;
+	color: #666666;
+}
+
+.mars-cdek-modal__close {
+	width: 34px;
+	height: 34px;
+	border: 1px solid #0a0a0a;
+	background: transparent;
+	cursor: pointer;
+}
+
+.mars-cdek-modal__toolbar {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 10px;
+	padding: 12px 18px;
+	border-bottom: 1px solid #0a0a0a;
+}
+
+.mars-cdek-modal__body {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	min-height: 360px;
+	overflow-y: auto;
+}
+
+@media (max-width: 720px) {
+	.mars-cdek-modal__body {
+		grid-template-columns: 1fr;
+	}
+}
+
+.mars-cdek-modal__map {
+	min-height: 320px;
+	border-right: 1px solid #0a0a0a;
+	background: #eaeaea;
+}
+
+.mars-cdek-modal__list {
+	display: flex;
+	flex-direction: column;
+}
+
+.mars-cdek-pvz-card {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	border-bottom: 1px solid #0a0a0a;
+}
+
+.mars-cdek-pvz-card__info {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.76rem;
+}
+
+.mars-cdek-pvz-card__right {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+}
+
+.mars-cdek-pvz-card__cost {
+	font-weight: 700;
+	font-size: 0.85rem;
+}
+
+/* Терминал оплаты СБП */
+.mars-sbp-terminal {
+	border: 1px solid #0a0a0a;
+	background: #ffffff;
+	margin: 20px 0;
+}
+
+.mars-sbp-terminal__head {
+	display: flex;
+	justify-content: space-between;
+	padding: 12px 16px;
+	border-bottom: 1px solid #0a0a0a;
+	font-size: 0.75rem;
+	font-weight: 700;
+	background: #0a0a0a;
+	color: #ffffff;
+}
+
+.mars-sbp-terminal__body {
+	display: grid;
+	grid-template-columns: 260px 1fr;
+}
+
+@media (max-width: 720px) {
+	.mars-sbp-terminal__body {
+		grid-template-columns: 1fr;
+	}
+}
+
+.mars-sbp-terminal__qr {
+	padding: 20px;
+	border-right: 1px solid #0a0a0a;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.mars-sbp-terminal__badge {
+	font-size: 0.65rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.mars-sbp-terminal__info {
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 14px;
+}
+
+.mars-sbp-terminal__amount {
+	font-size: 1rem;
+	margin: 0;
+}
+
+.mars-sbp-terminal__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+/* Страница «ЗАКАЗ УСПЕШНО ОФОРМЛЕН» и Заказы в ЛК */
+.mars-thankyou-box,
+.mars-order-card,
+.mars-cdek-tracking-box {
+	border: 1px solid #0a0a0a;
+	background: #ffffff;
+	margin-top: 18px;
+}
+
+.mars-thankyou-box__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	border-bottom: 1px solid #0a0a0a;
+}
+
+.mars-thankyou-box__cell {
+	padding: 14px 16px;
+	border-right: 1px solid #0a0a0a;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.8rem;
+}
+
+.mars-thankyou-box__label {
+	font-size: 0.68rem;
+	color: #666666;
+}
+
+.mars-thankyou-box__delivery,
+.mars-thankyou-box__actions {
+	padding: 16px;
+}
+
+.mars-thankyou-box__delivery {
+	border-bottom: 1px solid #0a0a0a;
+	font-size: 0.82rem;
+}
+
+.mars-order-card__head,
+.mars-order-card__foot,
+.mars-cdek-tracking-box__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 12px 16px;
+}
+
+.mars-order-card__head,
+.mars-cdek-tracking-box__head {
+	border-bottom: 1px solid #0a0a0a;
+	background: #fafafa;
+}
+
+.mars-order-card__num {
+	font-weight: 700;
+	color: #0a0a0a;
+	text-decoration: none;
+}
+
+.mars-order-card__status {
+	padding: 4px 8px;
+	border: 1px solid #0a0a0a;
+	font-size: 0.72rem;
+	font-weight: 700;
+	background: #ffffff;
+}
+
+.mars-order-card__items,
+.mars-cdek-tracking-box__current {
+	padding: 12px 16px;
+	border-bottom: 1px solid #0a0a0a;
+	font-size: 0.8rem;
+}
+
+.mars-cdek-tracking-box__list {
+	margin: 0;
+	padding: 12px 16px 12px 32px;
+	font-size: 0.76rem;
+}
+
+/* ==========================================================================
+   ВСТРОЕННЫЙ БЛОК ВЫБОРА ПВЗ СДЭК ПОД БЛОКОМ «СПОСОБ ПОЛУЧЕНИЯ»
+   ========================================================================== */
+
+.mars-delivery-checkbar__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+}
+
+.mars-delivery-checkbar__hint {
+	color: #0038ff;
+	font-size: 0.7rem;
+	font-weight: 700;
+}
+
+.mars-delivery-checkbar.is-error {
+	border-color: #0038ff;
+	box-shadow: inset 0 0 0 1px #0038ff;
+}
+
+.mars-cdek-inline-block {
+	width: 100%;
+	border: 1px solid #0a0a0a;
+	border-top: none;
+	background: #ffffff;
+}
+
+.mars-cdek-inline-block__head {
+	padding: 12px 16px;
+	border-bottom: 1px solid #0a0a0a;
+	background: #fafafa;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+}
+
+.mars-cdek-inline-block__toolbar {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 10px;
+	padding: 14px 16px;
+	border-bottom: 1px solid #0a0a0a;
+}
+
+.mars-cdek-inline-block__body {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	height: 360px;
+}
+
+@media (max-width: 760px) {
+	.mars-cdek-inline-block__body {
+		grid-template-columns: 1fr;
+		height: auto;
+	}
+}
+
+.mars-cdek-inline-block__map {
+	width: 100%;
+	height: 100%;
+	min-height: 280px;
+	border-right: 1px solid #0a0a0a;
+	background: #f4f4f4;
+}
+
+@media (max-width: 760px) {
+	.mars-cdek-inline-block__map {
+		border-right: none;
+		border-bottom: 1px solid #0a0a0a;
+	}
+}
+
+.mars-cdek-inline-block__list {
+	overflow-y: auto;
+	max-height: 360px;
+	display: flex;
+	flex-direction: column;
+}
+
+.mars-cdek-inline-block__loading {
+	padding: 24px 16px;
+	font-size: 0.78rem;
+	color: #555555;
+}
+
+.mars-cdek-pvz-card {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	border-bottom: 1px solid #0a0a0a;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.mars-cdek-pvz-card:last-child {
+	border-bottom: none;
+}
+
+.mars-cdek-pvz-card:hover,
+.mars-cdek-pvz-card.is-chosen {
+	background: #f6f8ff;
+}
+
+.mars-cdek-pvz-card__info {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.76rem;
+}
+
+.mars-cdek-pvz-card__info small {
+	font-size: 0.68rem;
+	color: #666666;
+}
+
+.mars-cdek-pvz-card__right {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.mars-cdek-pvz-card__cost {
+	font-weight: 700;
+	font-size: 0.85rem;
+}
+
+/* Обязательный индикатор, блокировка кнопки оплаты и пины карты Leaflet */
+.mars-req {
+	color: #0038ff;
+	text-decoration: none;
+}
+
+.checkout-button.is-locked {
+	background: #e5e5e5 !important;
+	border-color: #999999 !important;
+	color: #666666 !important;
+	cursor: not-allowed;
+}
+
+.mars-cart-totals__lock-note {
+	margin: 10px 0 0;
+	font-size: 0.7rem;
+	color: #666666;
+	text-align: center;
+}
+
+.mars-cdek-map-pin span {
+	display: block;
+	width: 14px;
+	height: 14px;
+	background: #0038ff;
+	border: 2px solid #0a0a0a;
+}
+
+.mars-cdek-popup {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.72rem;
+	min-width: 190px;
+}
+
+.mars-cdek-popup p {
+	margin: 6px 0 8px;
+	line-height: 1.35;
+}
+
+.mars-cdek-popup__foot {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+/* ==========================================================================
+   ФИКС ПЕРЕНОСА ЦЕН В ИТОГАХ И СЛОЁВ КАРТЫ В АДАПТИВКЕ
+   ========================================================================== */
+
+.mars-cart-totals__table th {
+	padding-right: 16px;
+}
+
+.mars-cart-totals__table td {
+	width: 1%;
+	text-align: right;
+	vertical-align: top;
+	white-space: nowrap;
+}
+
+.mars-cart-totals__table .woocommerce-Price-amount,
+.mars-cart-item__price,
+.mars-delivery-option__price,
+.mars-cdek-pvz-card__cost {
+	white-space: nowrap;
+}
+
+/* Изолируем z-index Leaflet внутри контейнера, чтобы карта не перекрывала шапку */
+.mars-cdek-inline-block,
+.mars-cdek-inline-block__map {
+	position: relative;
+	z-index: 1;
+	isolation: isolate;
+	overflow: hidden;
+}
+
+/* Приводим карту к монохромному стилю сайта */
+.mars-cdek-inline-block__map .leaflet-tile-pane {
+	filter: grayscale(100%) contrast(1.05);
+}
+
+/* ==========================================================================
+   ШАПКА «НЕОПУБЛИКОВАННЫЕ», ПОПАП ЛОЯЛЬНОСТИ, РЕГИСТРАЦИЯ И ПРОМОКОДЫ
+   ========================================================================== */
+
+/* 1. Заголовок «Неопубликованные» с двумя кнопками справа */
+.mars-unpub-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+
+.mars-unpub-head > h1,
+.mars-unpub-head > h2,
+.mars-unpub-head > h3,
+.mars-unpub-head > .mars-account-section__title {
+	margin: 0;
+}
+
+.mars-unpub-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.mars-unpub-sync-status {
+	padding: 10px 14px;
+	border: 1px solid #0a0a0a;
+	margin-bottom: 16px;
+	font-size: 0.78rem;
+}
+
+.mars-unpub-sync-status.is-ok {
+	background: #f4f7ff;
+	border-color: #0038ff;
+}
+
+.mars-unpub-sync-status.is-err {
+	background: #fff5f5;
+	border-color: #c62828;
+}
+
+/* 2. Попап программы лояльности */
+.mars-loyalty-modal[hidden] {
+	display: none !important;
+}
+
+.mars-loyalty-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.mars-loyalty-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(10, 10, 10, 0.55);
+}
+
+.mars-loyalty-modal__dialog {
+	position: relative;
+	width: 100%;
+	max-width: 480px;
+	background: #ffffff;
+	border: 1px solid #0a0a0a;
+}
+
+.mars-loyalty-modal__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 16px;
+	border-bottom: 1px solid #0a0a0a;
+	background: #fafafa;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+}
+
+.mars-loyalty-modal__close {
+	background: transparent;
+	border: 1px solid #0a0a0a;
+	width: 28px;
+	height: 28px;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.mars-loyalty-modal__body {
+	padding: 22px 20px;
+}
+
+.mars-loyalty-modal__title {
+	margin: 0 0 12px;
+	font-size: 1.08rem;
+	line-height: 1.35;
+}
+
+.mars-loyalty-modal__text {
+	margin: 0 0 20px;
+	font-size: 0.82rem;
+	line-height: 1.5;
+	color: #444444;
+}
+
+.mars-loyalty-modal__actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.mars-loyalty-modal__actions .mars-btn--primary {
+	flex: 1;
+	justify-content: center;
+}
+
+/* 3. Поля регистрации */
+.mars-reg-select {
+	width: 100%;
+	padding: 11px 12px;
+	border: 1px solid #0a0a0a;
+	background: #ffffff;
+	font: inherit;
+	border-radius: 0;
+}
+
+.woocommerce-form-register .is-invalid {
+	border-color: #c62828 !important;
+	box-shadow: inset 0 0 0 1px #c62828;
+}
+
+.mars-reg-inline-error {
+	margin-top: 10px;
+	color: #c62828;
+	font-size: 0.78rem;
+}
+
+/* 4. Вкладка «Промокоды» в ЛК админа */
+.mars-promo-form {
+	border: 1px solid #0a0a0a;
+	padding: 18px;
+	margin-bottom: 20px;
+	background: #fafafa;
+}
+
+.mars-promo-form__row {
+	display: flex;
+	align-items: flex-end;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.mars-promo-form__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex: 1 1 180px;
+}
+
+.mars-promo-form__field[hidden] {
+	display: none !important;
+}
+
+.mars-promo-form__field label {
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.mars-promo-form__submit {
+	flex: 0 0 auto;
+}
+
+.mars-promo-msg {
+	margin-top: 12px;
+	padding: 8px 12px;
+	border: 1px solid #0a0a0a;
+	font-size: 0.78rem;
+}
+
+.mars-promo-msg.is-ok {
+	background: #f4f7ff;
+	border-color: #0038ff;
+}
+
+.mars-promo-msg.is-err {
+	background: #fff5f5;
+	border-color: #c62828;
+}
+
+.mars-promo-table-wrap {
+	border: 1px solid #0a0a0a;
+	overflow-x: auto;
+}
+
+.mars-promo-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.8rem;
+}
+
+.mars-promo-table th,
+.mars-promo-table td {
+	padding: 12px 14px;
+	border-bottom: 1px solid #0a0a0a;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.mars-promo-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.mars-promo-empty {
+	text-align: center;
+	color: #666666;
+	padding: 24px !important;
+}
+
+/* Промокод в блоке итогов корзины */
+.mars-cart-coupon {
+	padding: 14px 16px;
+	border-top: 1px solid #0a0a0a;
+}
+
+.mars-cart-coupon__row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 8px;
+}
+
+.mars-cart-coupon__msg {
+	margin-top: 8px;
+	font-size: 0.72rem;
+}
+
+.mars-cart-coupon__msg.is-ok {
+	color: #0038ff;
+}
+
+.mars-cart-coupon__msg.is-err {
+	color: #c62828;
+}
+
+.mars-cart-coupon__remove {
+	border: 1px solid #0a0a0a;
+	background: transparent;
+	padding: 0 5px;
+	margin-left: 6px;
+	font-size: 0.65rem;
+	cursor: pointer;
+}

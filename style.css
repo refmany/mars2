@@ -1,0 +1,185 @@
+/*
+Theme Name: MARS²
+Theme URI: https://mars2.space/
+Author: MARS² Digital Team
+Description: Кастомная тема WordPress/WooCommerce для магазина одежды MARS² RE-SELL & ORIGINAL BRAND. Бруталистская сетка 1px, моноширинная типографика, интеграция СДЭК и каталог ресейла.
+Version: 1.1.0
+Requires at least: 6.2
+Tested up to: 6.7
+Requires PHP: 8.0
+Text Domain: mars2
+Tags: e-commerce, woocommerce, minimalist, grid-layout, custom-menu
+*/
+
+/**
+ * Файл: style.css
+ * Назначение: Заголовок темы WordPress, глобальные CSS-переменные (:root) и базовый сброс стилей.
+ * Подключается: Через wp_enqueue_style('mars2-style') в functions.php.
+ */
+
+:root {
+	/* Цветовая палитра строго по визуальной айдентике MARS² */
+	--mars-bg: #ffffff;
+	--mars-text: #000000;
+	--mars-text-muted: #555555;
+	--mars-border: #000000;
+	--mars-border-light: #d4d4d4;
+	--mars-card-gray: #c9c9c9;
+	--mars-surface-gray: #f2f2f2;
+	--mars-accent-blue: #0b2be0;
+	--mars-accent-blue-hover: #071ea8;
+	--mars-white: #ffffff;
+	--mars-danger: #d91e18;
+
+	/* Типографика */
+	--mars-font-mono: 'JetBrains Mono', 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+	/* Параметры сетки и геометрии (строго без скруглений и теней) */
+	--mars-border-width: 1px;
+	--mars-radius: 0px;
+	--mars-16-9-width: max(1920px, calc((100vh + 150px) * 16 / 9));
+	--mars-container-max: var(--mars-16-9-width);
+	--mars-header-height: 60px;
+	--mars-marquee-height: 28px;
+	--mars-gap: 16px;
+	--mars-transition: 0.16s ease;
+
+	/* Z-индексы слоёв */
+	--z-header: 100;
+	--z-search: 110;
+	--z-backdrop: 200;
+	--z-drawer: 210;
+	--z-modal: 300;
+	--z-cookie: 250;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	border-radius: var(--mars-radius) !important;
+	box-shadow: none !important;
+}
+
+html {
+	font-size: 16px;
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	background-color: var(--mars-bg);
+	color: var(--mars-text);
+	font-family: var(--mars-font-mono);
+	font-size: 0.875rem;
+	line-height: 1.45;
+	overflow-x: hidden;
+	-webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+iframe {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+	font-family: var(--mars-font-mono);
+	font-size: inherit;
+	color: inherit;
+	background: transparent;
+	border: var(--mars-border-width) solid var(--mars-border);
+	outline: none;
+}
+
+button {
+	cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--mars-accent-blue);
+	outline-offset: 2px;
+}
+
+ul,
+ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+	margin: 0;
+}
+
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+/* Сохранение пропорции 16:9 на сверхширокоформатных мониторах (21:9, 32:9) без боковых отступов на 16:9 */
+@media (min-width: 1921px) and (min-aspect-ratio: 2/1) {
+	body {
+		background-color: var(--mars-surface-gray);
+	}
+}
+
+/* --- FRONTEND-DESIGN & ANTI-UI-SLOP ENHANCEMENTS --- */
+
+:root {
+	--mars-ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
+	--mars-accent-blue-tint: rgba(11, 43, 224, 0.08);
+	--mars-noise-opacity: 0.032;
+}
+
+/* Тонкая архивная зернистость поверх фона без перекрытия кликов */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	pointer-events: none;
+	opacity: var(--mars-noise-opacity);
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Учёт системной настройки уменьшения движения */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.mars-marquee__track {
+		animation: none !important;
+	}
+}

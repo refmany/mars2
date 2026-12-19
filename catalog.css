@@ -1,0 +1,615 @@
+/**
+ * Файл: assets/css/catalog.css
+ * Назначение: Стили каталога товаров (woocommerce/archive-product.php), страницы новинок (page-new.php),
+ * страницы брендов (page-brands.php) и архивов брендов (taxonomy-brand.php).
+ * Реализует сетку 2 колонки на мобильных с мини-слайдером и точками (как в Яндекс Маркете)
+ * и 4 колонки на ПК (под фото только название и цена), боковую и выездную панель фильтров
+ * с двойным ползунком цены, цветными квадратами и статусами бесконечной подгрузки.
+ * Подключается: Через wp_enqueue_style('mars2-catalog') в functions.php.
+ */
+
+/* ==========================================================================
+   ПАНЕЛЬ УПРАВЛЕНИЯ КАТАЛОГОМ (КНОПКА «ФИЛЬТР» И СОРТИРОВКА)
+   ========================================================================== */
+
+.mars-catalog-toolbar {
+	display: flex;
+	align-items: stretch;
+	justify-content: space-between;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-bg);
+}
+
+.mars-catalog-toolbar__filter-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	border: 0;
+	border-right: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	background-color: var(--mars-bg);
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-catalog-toolbar__filter-btn:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-catalog-toolbar__badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	background-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+.mars-catalog-toolbar__badge[data-count="0"],
+.mars-filters__counter[data-count="0"] {
+	display: none;
+}
+
+.mars-catalog-toolbar__sort {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 12px;
+	margin-left: auto;
+}
+
+.mars-catalog-toolbar__sort-label {
+	display: none;
+	font-size: 0.75rem;
+	color: var(--mars-text-muted);
+	text-transform: uppercase;
+}
+
+.mars-catalog-toolbar__select {
+	border: 0;
+	padding: 12px 4px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+/* ==========================================================================
+   КАРКАС КАТАЛОГА И БОКОВАЯ / МОБИЛЬНАЯ ПАНЕЛЬ ФИЛЬТРОВ
+   ========================================================================== */
+
+.mars-catalog-layout {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.mars-filters-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: var(--z-backdrop);
+	background-color: rgba(0, 0, 0, 0.45);
+}
+
+.mars-filters-backdrop[hidden] {
+	display: none;
+}
+
+/* На мобильных/планшетах панель фильтров выезжает слева на всю высоту */
+.mars-filters {
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	z-index: var(--z-drawer);
+	width: 100%;
+	max-width: 380px;
+	background-color: var(--mars-bg);
+	border-right: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	flex-direction: column;
+	transform: translateX(-100%);
+	transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mars-filters.is-open {
+	transform: translateX(0);
+}
+
+.mars-filters__header {
+	height: var(--mars-header-height);
+	padding: 0 16px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-shrink: 0;
+}
+
+.mars-filters__title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mars-filters__title {
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.mars-filters__counter {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	background-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+.mars-filters__close {
+	width: 36px;
+	height: 36px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.mars-filters__close:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-filters__form {
+	flex: 1;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+}
+
+.mars-filter-group {
+	margin: 0;
+	padding: 16px;
+	border: 0;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-filter-group__title {
+	float: left;
+	width: 100%;
+	margin-bottom: 12px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.mars-filter-group__options {
+	clear: both;
+}
+
+/* 1. Чекбоксы размеров (квадратные плитки) */
+.mars-filter-group__options--sizes {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 6px;
+}
+
+.mars-filter-size {
+	position: relative;
+	cursor: pointer;
+}
+
+.mars-filter-size input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.mars-filter-size span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 34px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-filter-size input[type="checkbox"]:checked + span,
+.mars-filter-size:hover span {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-filter-size input[type="checkbox"]:focus-visible + span {
+	outline: 2px solid var(--mars-accent-blue);
+	outline-offset: 2px;
+}
+
+/* 2. Диапазон цены: 2 числовых поля + двойной ползунок */
+.mars-price-filter {
+	clear: both;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.mars-price-filter__inputs {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 8px;
+}
+
+.mars-price-filter__field {
+	display: flex;
+	align-items: center;
+	border: var(--mars-border-width) solid var(--mars-border);
+	padding: 0 8px;
+	height: 34px;
+	gap: 6px;
+}
+
+.mars-price-filter__field span {
+	font-size: 0.6875rem;
+	color: var(--mars-text-muted);
+}
+
+.mars-price-filter__field input {
+	width: 100%;
+	min-width: 0;
+	border: 0;
+	padding: 0;
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.mars-price-slider {
+	position: relative;
+	height: 20px;
+	display: flex;
+	align-items: center;
+}
+
+.mars-price-slider__track {
+	position: relative;
+	width: 100%;
+	height: 2px;
+	background-color: var(--mars-border-light);
+}
+
+.mars-price-slider__range {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0%;
+	right: 0%;
+	background-color: var(--mars-text);
+}
+
+.mars-price-slider input[type="range"] {
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 20px;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	pointer-events: none;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.mars-price-slider input[type="range"]::-webkit-slider-thumb {
+	pointer-events: auto;
+	appearance: none;
+	-webkit-appearance: none;
+	width: 12px;
+	height: 12px;
+	background-color: var(--mars-text);
+	border: 1px solid var(--mars-text);
+	cursor: pointer;
+}
+
+.mars-price-slider input[type="range"]::-moz-range-thumb {
+	pointer-events: auto;
+	width: 12px;
+	height: 12px;
+	background-color: var(--mars-text);
+	border: 1px solid var(--mars-text);
+	cursor: pointer;
+}
+
+/* 3. Цветные квадраты (pa_color) */
+.mars-filter-group__options--colors {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mars-filter-color {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	font-size: 0.75rem;
+}
+
+.mars-filter-color input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.mars-filter-color__swatch {
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	position: relative;
+}
+
+.mars-filter-color input[type="checkbox"]:checked + .mars-filter-color__swatch {
+	outline: 2px solid var(--mars-accent-blue);
+	outline-offset: 1px;
+}
+
+.mars-filter-color input[type="checkbox"]:checked ~ .mars-filter-color__name {
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* 4. Вид одежды (список категорий) */
+.mars-filter-group__options--list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mars-filters__actions {
+	padding: 16px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-top: auto;
+	background-color: var(--mars-bg);
+	border-top: var(--mars-border-width) solid var(--mars-border);
+}
+
+/* ==========================================================================
+   СЕТКА КАТАЛОГА (2 КОЛОНКИ МОБ / 4 КОЛОНКИ ПК) И БЕСКОНЕЧНАЯ ПОДГРУЗКА
+   ========================================================================== */
+
+.mars-catalog-body {
+	min-width: 0;
+}
+
+.mars-catalog-body .mars-products-grid {
+	border-top: 0;
+}
+
+/* На мобильных (2 колонки): убираем правую рамку у каждого 2-го элемента */
+.mars-catalog-body .mars-products-grid .mars-card:nth-child(2n) {
+	border-right: 0;
+}
+
+.mars-infinite-status {
+	padding: 24px 16px;
+	text-align: center;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mars-text-muted);
+}
+
+.mars-scroll-sentinel {
+	width: 100%;
+	height: 1px;
+}
+
+/* ==========================================================================
+   ПОЛНАЯ СТРАНИЦА БРЕНДОВ (page-brands.php)
+   ========================================================================== */
+
+.mars-brands-widget--full {
+	display: flex;
+	align-items: stretch;
+	min-height: 0;
+}
+
+.mars-brands-widget--full .mars-brands-widget__rail {
+	align-self: stretch;
+	height: auto;
+}
+
+.mars-brands-widget--full .mars-brands-alpha {
+	background-color: var(--mars-bg);
+	padding: 10px 0 14px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-brands-groups {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding-top: 16px;
+}
+
+.mars-brands-group {
+	scroll-margin-top: 180px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border-light);
+	padding-bottom: 18px;
+}
+
+.mars-brands-group__letter {
+	font-size: 1.25rem;
+	font-weight: 700;
+	margin-bottom: 12px;
+	padding-bottom: 4px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	display: inline-block;
+	min-width: 32px;
+}
+
+.mars-brands-group__list {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 8px;
+}
+
+.mars-brands-group__link {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 4px 6px;
+	font-size: 0.875rem;
+	text-transform: uppercase;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-brands-group__link:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-brands-group__count {
+	font-size: 0.75rem;
+	opacity: 0.65;
+}
+
+/* ==========================================================================
+   АДАПТИВНЫЕ БРЕЙКПОИНТЫ: 480 / 768 / 1024 / 1440
+   ========================================================================== */
+
+@media (min-width: 480px) {
+	.mars-catalog-toolbar__sort-label {
+		display: inline;
+	}
+
+	.mars-brands-group__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 768px) {
+	.mars-brands-group__list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	/* Скрываем мобильную кнопку открытия фильтров — панель становится стационарной слева */
+	.mars-catalog-toolbar__filter-btn {
+		display: none;
+	}
+
+	.mars-catalog-layout {
+		grid-template-columns: 270px minmax(0, 1fr);
+	}
+
+	.mars-filters {
+		position: sticky;
+		top: calc(var(--mars-header-height) + var(--mars-marquee-height));
+		height: calc(100vh - var(--mars-header-height) - var(--mars-marquee-height));
+		width: auto;
+		max-width: none;
+		transform: none;
+		z-index: 1;
+	}
+
+	.mars-filters__close {
+		display: none;
+	}
+
+	/* Строго 4 колонки на ПК с идентичной шириной до 1px */
+	.mars-catalog-body .mars-products-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.mars-catalog-body .mars-products-grid .mars-card:nth-child(2n) {
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-catalog-body .mars-products-grid .mars-card:nth-child(4n) {
+		border-right: var(--mars-border-width) solid transparent;
+	}
+
+	/* В каталоге на ПК под фото только название и цена */
+	.mars-catalog-page .mars-card__sizes,
+	.mars-catalog-page .mars-card__cart-btn {
+		display: none;
+	}
+
+	.mars-brands-group__list {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1440px) {
+	.mars-catalog-layout {
+		grid-template-columns: 300px minmax(0, 1fr);
+	}
+}
+/* Сетка полного перечня брендов по алфавиту (4 колонки на ПК, 2 на адаптивке) */
+.mars-brands-directory {
+	padding: 20px 0 32px;
+}
+
+.mars-brands-columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 14px;
+}
+
+.mars-brands-columns__item {
+	min-width: 0;
+}
+
+.mars-brands-columns__item[hidden] {
+	display: none;
+}
+
+.mars-brands-columns__link {
+	display: inline-block;
+	padding: 3px 4px;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-brands-columns__link:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+@media (min-width: 768px) {
+	.mars-brands-columns {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.mars-brands-columns {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		column-gap: 32px;
+		row-gap: 16px;
+	}
+}

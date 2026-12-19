@@ -1,0 +1,176 @@
+/**
+ * Файл: assets/css/footer.css
+ * Назначение: Стили трёхколоночного подвала сайта MARS², строки копирайта «© MARS² 2026»
+ * и фиксированного баннера согласия на использование файлов cookie.
+ * Подключается: Через wp_enqueue_style('mars2-footer') в functions.php.
+ */
+
+.mars-footer {
+	width: 100%;
+	max-width: var(--mars-container-max);
+	margin: 0 auto;
+	border-left: 0;
+	border-right: 0;
+	border-top: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-bg);
+}
+
+@media (min-width: 1921px) and (min-aspect-ratio: 2/1) {
+	.mars-footer {
+		border-left: var(--mars-border-width) solid var(--mars-border);
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+}
+
+.mars-footer__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.mars-footer__col {
+	padding: 20px 16px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mars-footer__heading {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mars-text-muted);
+}
+
+.mars-footer__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mars-footer__link {
+	display: inline-block;
+	font-size: 0.8125rem;
+	text-transform: uppercase;
+}
+
+.mars-footer__link:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.mars-footer__contacts {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mars-footer__socials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mars-footer__social-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 12px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-footer__social-btn:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-footer__contact-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.8125rem;
+}
+
+.mars-footer__contact-row:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.mars-footer__bottom {
+	padding: 14px 16px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+}
+
+/* Баннер согласия cookie */
+.mars-cookie-banner {
+	position: fixed;
+	left: 12px;
+	right: 12px;
+	bottom: 12px;
+	z-index: var(--z-cookie);
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 14px 16px;
+	background-color: var(--mars-white);
+	border: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mars-cookie-banner[hidden] {
+	display: none;
+}
+
+.mars-cookie-banner__text {
+	font-size: 0.75rem;
+	line-height: 1.4;
+}
+
+.mars-cookie-banner__text a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.mars-cookie-banner__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mars-cookie-banner__actions .mars-btn {
+	padding: 7px 12px;
+	font-size: 0.75rem;
+}
+
+@media (min-width: 768px) {
+	.mars-footer__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.mars-footer__col {
+		padding: 24px;
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-footer__col:last-child {
+		border-right: 0;
+	}
+
+	.mars-cookie-banner {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+}

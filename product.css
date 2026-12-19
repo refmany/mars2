@@ -1,0 +1,487 @@
+/**
+ * Файл: assets/css/product.css
+ * Назначение: Стили внутренней страницы товара WooCommerce (woocommerce/single-product.php):
+ * хлебные крошки, галерея с миниатюрами, свайпом и полноэкранным зумом,
+ * выбор размера (вариации WooCommerce и размеры Re-Sell), кнопки «В корзину» и «В избранное»,
+ * аккордеоны характеристик/ухода/размеров/доставки и сетка похожих позиций.
+ * Подключается: Через wp_enqueue_style('mars2-product') в functions.php.
+ */
+
+.mars-breadcrumbs {
+	padding: 10px 16px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	color: var(--mars-text-muted);
+}
+
+.mars-breadcrumbs a:hover {
+	color: var(--mars-text);
+	text-decoration: underline;
+}
+
+.mars-product__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+/* ==========================================================================
+   ГАЛЕРЕЯ ТОВАРА (МИНИАТЮРЫ + БОЛЬШОЕ ФОТО + ЗУМ)
+   ========================================================================== */
+
+.mars-product-gallery {
+	display: flex;
+	flex-direction: column-reverse;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-card-gray);
+}
+
+.mars-product-gallery__thumbs {
+	display: flex;
+	gap: 8px;
+	padding: 10px 12px;
+	background-color: var(--mars-bg);
+	border-top: var(--mars-border-width) solid var(--mars-border);
+	overflow-x: auto;
+}
+
+.mars-product-gallery__thumb {
+	width: 58px;
+	height: 70px;
+	min-width: 58px;
+	padding: 0;
+	border: var(--mars-border-width) solid var(--mars-border-light);
+	background-color: var(--mars-card-gray);
+	overflow: hidden;
+}
+
+.mars-product-gallery__thumb.is-active,
+.mars-product-gallery__thumb:hover {
+	border-color: var(--mars-border);
+	outline: 1px solid var(--mars-border);
+}
+
+.mars-product-gallery__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.mars-product-gallery__stage {
+	position: relative;
+	aspect-ratio: 3 / 3.7;
+	overflow: hidden;
+	touch-action: pan-y;
+}
+
+.mars-product-gallery__slide {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.mars-product-gallery__slide.is-active {
+	opacity: 1;
+	visibility: visible;
+	position: relative;
+	height: 100%;
+}
+
+.mars-product-gallery__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	cursor: zoom-in;
+}
+
+.mars-product-gallery__zoom-hint {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	padding: 4px 8px;
+	background-color: var(--mars-white);
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+.mars-product-gallery__dots {
+	position: absolute;
+	left: 12px;
+	bottom: 12px;
+	display: flex;
+	gap: 6px;
+	padding: 5px 8px;
+	background-color: var(--mars-white);
+	border: var(--mars-border-width) solid var(--mars-border);
+}
+
+/* Полноэкранный модал зума */
+.mars-zoom-modal {
+	position: fixed;
+	inset: 0;
+	z-index: var(--z-modal);
+	background-color: var(--mars-white);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	cursor: zoom-out;
+}
+
+.mars-zoom-modal[hidden] {
+	display: none;
+}
+
+.mars-zoom-modal__close {
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	width: 44px;
+	height: 44px;
+	background-color: var(--mars-white);
+	border: var(--mars-border-width) solid var(--mars-border);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.mars-zoom-modal__close:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-zoom-modal__img {
+	max-width: 95vw;
+	max-height: 92vh;
+	object-fit: contain;
+}
+
+/* ==========================================================================
+   ПРАВАЯ КОЛОНКА: ОПИСАНИЕ, РАЗМЕРЫ, ПОКУПКА И АККОРДЕОНЫ
+   ========================================================================== */
+
+.mars-product__summary {
+	padding: 20px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.mars-product__meta-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+}
+
+.mars-product__brand {
+	font-weight: 700;
+	padding: 3px 6px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-product__brand:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-product__sku {
+	color: var(--mars-text-muted);
+}
+
+.mars-product__title {
+	font-size: 1.25rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	line-height: 1.25;
+}
+
+.mars-product__price {
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.mars-product__short-desc,
+.mars-product__description {
+	font-size: 0.8125rem;
+	line-height: 1.55;
+	color: var(--mars-text-muted);
+}
+
+/* Выбор размера для штучных позиций */
+.mars-product__size-box {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mars-product__size-label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.mars-product__size-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.mars-product__size-list .mars-filter-size {
+	min-width: 48px;
+}
+
+.mars-product__size-list .mars-filter-size input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.mars-product__size-list .mars-filter-size input[type="radio"]:checked + span {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+/* Стилизация стандартных вариаций и формы покупки WooCommerce */
+.mars-product__purchase {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-top: 12px;
+	border-top: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-product__purchase form.cart {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mars-product__purchase table.variations {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.mars-product__purchase table.variations tr {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 10px;
+}
+
+.mars-product__purchase table.variations th.label {
+	text-align: left;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.mars-product__purchase table.variations td.value select {
+	width: 100%;
+	padding: 10px 12px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-white);
+	font-size: 0.8125rem;
+	text-transform: uppercase;
+}
+
+.mars-product__purchase .reset_variations {
+	display: inline-block;
+	margin-top: 6px;
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	text-decoration: underline;
+}
+
+.mars-product__purchase .woocommerce-variation-add-to-cart,
+.mars-product__purchase form.cart:not(.variations_form) {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.mars-product__purchase .quantity {
+	width: 84px;
+}
+
+.mars-product__purchase .quantity input.qty {
+	width: 100%;
+	height: 44px;
+	text-align: center;
+	font-weight: 700;
+	border: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-product__purchase .single_add_to_cart_button {
+	flex: 1;
+	min-width: 180px;
+	height: 44px;
+	padding: 0 20px;
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-product__purchase .single_add_to_cart_button:hover {
+	background-color: var(--mars-white);
+	color: var(--mars-text);
+}
+
+.mars-product__wish-btn {
+	width: 100%;
+	height: 42px;
+}
+
+.mars-product__wish-btn.is-active {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+/* ==========================================================================
+   АККОРДЕОНЫ («СОСТАВ», «УХОДОВЫЕ РЕКОМЕНДАЦИИ», «РАЗМЕРЫ», «ДОСТАВКА»)
+   ========================================================================== */
+
+.mars-accordion {
+	margin-top: 8px;
+	border-top: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-accordion__item {
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-accordion__heading {
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+.mars-accordion__trigger {
+	width: 100%;
+	padding: 14px 4px;
+	border: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	text-align: left;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-accordion__trigger:hover {
+	background-color: var(--mars-surface-gray);
+}
+
+.mars-accordion__icon {
+	font-size: 1rem;
+	font-weight: 700;
+	transition: transform 0.2s ease;
+}
+
+.mars-accordion__trigger[aria-expanded="true"] .mars-accordion__icon {
+	transform: rotate(45deg);
+}
+
+.mars-accordion__panel {
+	overflow: hidden;
+	transition: max-height 0.24s ease;
+}
+
+.mars-accordion__panel[hidden] {
+	display: none;
+}
+
+.mars-accordion__content {
+	padding: 0 4px 16px;
+	font-size: 0.8125rem;
+	line-height: 1.55;
+	color: var(--mars-text-muted);
+}
+
+/* ==========================================================================
+   ПОХОЖИЕ ПОЗИЦИИ ВНИЗУ КАРТОЧКИ ТОВАРА
+   ========================================================================== */
+
+.mars-related-products {
+	border-top: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-products-grid--related {
+	border-top: 0;
+}
+
+.mars-products-grid--related .mars-card:nth-child(2n) {
+	border-right: 0;
+}
+
+@media (min-width: 1024px) {
+	.mars-product__grid {
+		grid-template-columns: 56% 44%;
+		align-items: start;
+	}
+
+	.mars-product-gallery {
+		flex-direction: row;
+		border-bottom: 0;
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-product-gallery__thumbs {
+		flex-direction: column;
+		width: 84px;
+		min-width: 84px;
+		border-top: 0;
+		border-right: var(--mars-border-width) solid var(--mars-border);
+		overflow-y: auto;
+		overflow-x: hidden;
+	}
+
+	.mars-product-gallery__stage {
+		flex: 1;
+		aspect-ratio: auto;
+		min-height: 620px;
+	}
+
+	.mars-product-gallery__dots {
+		display: none;
+	}
+
+	.mars-product__summary {
+		position: sticky;
+		top: calc(var(--mars-header-height) + var(--mars-marquee-height));
+		padding: 28px 24px;
+	}
+
+	.mars-product__title {
+		font-size: 1.5rem;
+	}
+
+	.mars-products-grid--related {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.mars-products-grid--related .mars-card:nth-child(2n) {
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-products-grid--related .mars-card:nth-child(4n) {
+		border-right: var(--mars-border-width) solid transparent;
+	}
+}

@@ -1,0 +1,627 @@
+/**
+ * Файл: assets/css/header.css
+ * Назначение: Стили шапки сайта (верхняя информационная строка,
+ * гамбургер слева, логотип MARS², 4 иконки справа без текстовых вкладок, выпадающий поиск WooCommerce)
+ * и вертикальной выезжающей панели навигации (menu-drawer.php) с корешком «МЕНЮ // ▪» под 90°.
+ * Подключается: Через wp_enqueue_style('mars2-header') в functions.php.
+ */
+
+.mars-header {
+	position: sticky;
+	top: 0;
+	z-index: var(--z-header);
+	width: 100%;
+	max-width: var(--mars-container-max);
+	margin: 0 auto;
+	background-color: var(--mars-bg);
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	border-left: 0;
+	border-right: 0;
+}
+
+@media (min-width: 1921px) and (min-aspect-ratio: 2/1) {
+	.mars-header {
+		border-left: var(--mars-border-width) solid var(--mars-border);
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+}
+
+/* Верхняя строка над шапкой */
+.mars-header__topbar {
+	height: var(--mars-marquee-height);
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 12px;
+	font-size: 0.6875rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.mars-header__topbar-track {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Основная строка шапки */
+.mars-header__bar {
+	height: var(--mars-header-height);
+	display: flex;
+	align-items: stretch;
+	justify-content: space-between;
+}
+
+.mars-header__left {
+	display: flex;
+	align-items: stretch;
+}
+
+.mars-header__burger {
+	width: var(--mars-header-height);
+	height: 100%;
+	border: 0;
+	border-right: var(--mars-border-width) solid var(--mars-border);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--mars-bg);
+	color: var(--mars-text);
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-header__burger:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-header__logo {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 16px;
+	border-right: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-header__logo-img {
+	height: 50px;
+	width: auto;
+	max-width: 160px;
+	object-fit: contain;
+}
+
+/* Правый блок иконок: поиск, избранное, корзина, личный кабинет (самый правый) */
+.mars-header__actions {
+	display: flex;
+	align-items: stretch;
+	margin-left: auto;
+}
+
+.mars-header__action-btn {
+	position: relative;
+	width: 52px;
+	height: 100%;
+	border: 0;
+	border-left: var(--mars-border-width) solid var(--mars-border);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--mars-bg);
+	color: var(--mars-text);
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-header__action-btn:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-header__badge,
+.mars-header__cart-count {
+	position: absolute;
+	top: 8px;
+	right: 6px;
+	min-width: 16px;
+	height: 16px;
+	padding: 0 3px;
+	background-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 16px;
+	text-align: center;
+}
+
+.mars-header__badge[data-count="0"] {
+	display: none;
+}
+
+/* Выдвижная строка поиска */
+.mars-header__search-bar {
+	position: absolute;
+	top: 100%;
+	left: -1px;
+	right: -1px;
+	z-index: var(--z-search);
+	background-color: var(--mars-bg);
+	border: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-header__search-bar[hidden] {
+	display: none;
+}
+
+.mars-search-form {
+	display: flex;
+	align-items: stretch;
+	height: 52px;
+}
+
+.mars-search-form__input {
+	flex: 1;
+	border: 0;
+	padding: 0 16px;
+	font-size: 0.875rem;
+	text-transform: uppercase;
+}
+
+.mars-search-form__submit {
+	border: 0;
+	border-left: var(--mars-border-width) solid var(--mars-border);
+	padding: 0 18px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-search-form__submit:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-search-form__close {
+	width: 52px;
+	border: 0;
+	border-left: var(--mars-border-width) solid var(--mars-border);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.mars-search-form__close:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+/* ==========================================================================
+   ВЕРТИКАЛЬНАЯ ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ (MENU DRAWER)
+   ========================================================================== */
+
+.mars-drawer-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: var(--z-backdrop);
+	background-color: rgba(0, 0, 0, 0.45);
+}
+
+.mars-drawer-backdrop[hidden] {
+	display: none;
+}
+
+.mars-drawer {
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	z-index: var(--z-drawer);
+	width: 100%;
+	background-color: var(--mars-bg);
+	border-right: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	flex-direction: row-reverse;
+	transform: translateX(-100%);
+	transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mars-drawer[hidden] {
+	display: none;
+}
+
+.mars-drawer.is-open {
+	transform: translateX(0);
+}
+
+/* Вертикальный корешок по правому краю drawer с подписью «МЕНЮ», повёрнутой на 90° */
+.mars-drawer__spine {
+	width: 36px;
+	min-width: 36px;
+	border-left: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-surface-gray);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	user-select: none;
+}
+
+.mars-drawer__spine-label {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.mars-drawer__inner {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	overflow-y: auto;
+}
+
+.mars-drawer__top {
+	height: var(--mars-header-height);
+	padding: 0 16px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.mars-drawer__code {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+
+.mars-drawer__close {
+	width: 40px;
+	height: 40px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.mars-drawer__close:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-drawer__nav {
+	flex: 1;
+}
+
+.mars-drawer__item {
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-drawer__link {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 20px;
+	font-size: 1.125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-drawer__link:hover,
+.mars-drawer__item.is-active .mars-drawer__link {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-drawer__num {
+	font-size: 0.75rem;
+	font-weight: 400;
+	opacity: 0.65;
+}
+
+.mars-drawer__title {
+	flex: 1;
+}
+
+.mars-drawer__arrow {
+	font-size: 0.9375rem;
+}
+
+.mars-drawer__footer {
+	padding: 16px 20px;
+	border-top: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mars-drawer__socials {
+	display: flex;
+	gap: 10px;
+}
+
+.mars-drawer__social-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.75rem;
+}
+
+.mars-drawer__social-link:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-drawer__meta {
+	font-size: 0.6875rem;
+	color: var(--mars-text-muted);
+}
+
+@media (min-width: 480px) {
+	.mars-drawer {
+		width: 420px;
+		max-width: 100vw;
+	}
+
+	.mars-header__logo-img {
+		height: 54px;
+		width: auto;
+	}
+
+	.mars-header__action-btn {
+		width: 58px;
+	}
+}
+
+@media (min-width: 768px) {
+	.mars-drawer {
+		width: 460px;
+	}
+
+	.mars-drawer__link {
+		font-size: 1.25rem;
+		padding: 18px 24px;
+	}
+}
+/* ==========================================================================
+   ВЫПАДАЮЩАЯ ВЫДАЧА ЖИВОГО ПОИСКА (6 ВЕЩЕЙ: 2×3 С ЛИСТАНИЕМ + РАЗДЕЛИТЕЛЬ + ВЛОГ)
+   ========================================================================== */
+
+.mars-search-results {
+	border-top: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-bg);
+	max-height: calc(100vh - var(--mars-header-height) - var(--mars-marquee-height) - 54px);
+	overflow-y: auto;
+}
+
+.mars-search-results[hidden] {
+	display: none;
+}
+
+.mars-search-results__section {
+	padding: 14px 16px;
+}
+
+.mars-search-results__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.mars-search-results__heading {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--mars-text-muted);
+}
+
+.mars-search-results__vlog-title {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.mars-search-results__pager {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mars-search-results__pager[hidden] {
+	display: none;
+}
+
+.mars-search-results__page-btn {
+	width: 28px;
+	height: 28px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.75rem;
+	font-weight: 700;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-search-results__page-btn:hover:not(:disabled) {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-search-results__page-btn:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+.mars-search-results__page-info {
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+/* Сетка вещей: строго 2 столбика по 3 вещи (итого 6 позиций) */
+.mars-search-results__products {
+	display: grid;
+	grid-template-columns: 1fr;
+	border-top: var(--mars-border-width) solid var(--mars-border);
+	border-left: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-search-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px;
+	border-right: var(--mars-border-width) solid var(--mars-border);
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-bg);
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-search-item:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-search-item__thumb {
+	width: 54px;
+	height: 64px;
+	min-width: 54px;
+	background-color: var(--mars-card-gray);
+	border: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	color: var(--mars-text);
+}
+
+.mars-search-item__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.mars-search-item__thumb svg {
+	width: 38px;
+	height: auto;
+}
+
+.mars-search-item__body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.mars-search-item__meta {
+	font-size: 0.625rem;
+	opacity: 0.75;
+	text-transform: uppercase;
+}
+
+.mars-search-item__title {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mars-search-item__price {
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.mars-search-results__divider {
+	margin: 0;
+	border: 0;
+	border-top: var(--mars-border-width) solid var(--mars-border);
+}
+
+/* Список совпадений во Влоге */
+.mars-search-results__vlogs {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mars-search-vlog {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 12px;
+	border: var(--mars-border-width) solid var(--mars-border);
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-search-vlog:hover {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-search-vlog__top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.mars-search-vlog__date {
+	font-size: 0.6875rem;
+	font-weight: 400;
+	opacity: 0.7;
+}
+
+.mars-search-vlog__excerpt {
+	font-size: 0.75rem;
+	opacity: 0.85;
+}
+
+.mars-search-results__empty {
+	padding: 12px;
+	border: var(--mars-border-width) solid var(--mars-border-light);
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	color: var(--mars-text-muted);
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+	/* 2 столбика по 3 вещи = 6 позиций */
+	.mars-search-results__products {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* --- FRONTEND-DESIGN: HEADER & DRAWER PRECISION --- */
+
+.mars-header__topbar {
+	background-color: var(--mars-text);
+	color: var(--mars-white);
+}
+
+.mars-header__burger:hover,
+.mars-header__action-btn:hover {
+	background-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+}
+
+.mars-drawer__spine {
+	background-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+}

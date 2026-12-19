@@ -1,0 +1,744 @@
+/**
+ * Файл: assets/css/home.css
+ * Назначение: Стили главной страницы MARS²:
+ * - Полноширинный Hero-блок с единой фотографией (модель по центру кадра на ПК и мобильных),
+ *   наложением текстового блока с затемнением справа на ПК и снизу в адаптивной версии
+ * - Разделители-маркизы («NEW DROP // 2026 // RE-SELL»)
+ * - Чередование секций: Модели -> Активная продажа -> Модели -> Активная продажа
+ * - Нижняя 3-колоночная модульная сетка: вертикальная полоса «A–Z / БРЕНДЫ», новинки,
+ *   блок доставки CDEK и синий блок (#0b2be0) «ПОДПИСКА НА ДРОПЫ».
+ * Подключается: Через wp_enqueue_style('mars2-home') в functions.php на главной странице.
+ */
+
+/* ==========================================================================
+   1. HERO-СЕКЦИЯ: ОДНО ФОТО НА ВСЮ ШИРИНУ + ТЕКСТ С ЗАТЕМНЕНИЕМ (СНИЗУ МОБ / СПРАВА ПК)
+   ========================================================================== */
+
+.mars-hero {
+	padding: 12px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-hero__frame {
+	position: relative;
+	border: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-card-gray);
+}
+
+/* Четыре угловые метки-кропмарки */
+.mars-hero__crop {
+	position: absolute;
+	width: 12px;
+	height: 12px;
+	z-index: 6;
+	pointer-events: none;
+}
+
+.mars-hero__crop--tl {
+	top: -5px;
+	left: -5px;
+	border-top: 1.5px solid var(--mars-border);
+	border-left: 1.5px solid var(--mars-border);
+}
+
+.mars-hero__crop--tr {
+	top: -5px;
+	right: -5px;
+	border-top: 1.5px solid var(--mars-border);
+	border-right: 1.5px solid var(--mars-border);
+}
+
+.mars-hero__crop--bl {
+	bottom: -5px;
+	left: -5px;
+	border-bottom: 1.5px solid var(--mars-border);
+	border-left: 1.5px solid var(--mars-border);
+}
+
+.mars-hero__crop--br {
+	bottom: -5px;
+	right: -5px;
+	border-bottom: 1.5px solid var(--mars-border);
+	border-right: 1.5px solid var(--mars-border);
+}
+
+/* Единая сцена для ПК и мобильной версии */
+.mars-hero__stage {
+	position: relative;
+	width: 100%;
+	min-height: 500px;
+	overflow: hidden;
+	display: flex;
+	align-items: flex-end;
+}
+
+/* Единая фотография: адаптируется по ширине без смены формата, модель всегда остаётся по центру */
+.mars-hero__main-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 50%;
+	z-index: 1;
+}
+
+.mars-hero__kicker {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	z-index: 4;
+	padding: 4px 8px;
+	background-color: rgba(255, 255, 255, 0.9);
+	border: var(--mars-border-width) solid var(--mars-border);
+	color: var(--mars-text);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.mars-hero__outline-logo {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	padding: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+	color: rgba(255, 255, 255, 0.32);
+}
+
+.mars-hero__outline-logo svg {
+	width: 86%;
+	max-width: 920px;
+	height: auto;
+}
+
+/* Адаптивная версия (< 768px): текст наложен СНИЗУ фото с тёмным градиентом для читаемости */
+.mars-hero__overlay {
+	position: relative;
+	z-index: 3;
+	width: 100%;
+	padding: 96px 16px 20px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 16px;
+	color: var(--mars-white);
+	background: linear-gradient(
+		0deg,
+		rgba(0, 0, 0, 0.90) 0%,
+		rgba(0, 0, 0, 0.72) 55%,
+		rgba(0, 0, 0, 0.24) 82%,
+		rgba(0, 0, 0, 0) 100%
+	);
+}
+
+.mars-hero__info-body {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.mars-hero__title {
+	font-size: 1rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var(--mars-white);
+}
+
+.mars-hero__desc {
+	font-size: 0.75rem;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.mars-hero__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border: var(--mars-border-width) solid var(--mars-white);
+	background-color: rgba(0, 0, 0, 0.35);
+	color: var(--mars-white);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-hero__cta:hover {
+	background-color: var(--mars-white);
+	color: var(--mars-text);
+}
+
+/* ==========================================================================
+   2. РАЗДЕЛИТЕЛЬ-МАРКИЗА (NEW DROP // 2026 // RE-SELL)
+   ========================================================================== */
+
+.mars-marquee {
+	height: 30px;
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	background-color: var(--mars-bg);
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+}
+
+.mars-marquee__track {
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+	animation: marsMarqueeScroll 26s linear infinite;
+}
+
+.mars-marquee:hover .mars-marquee__track {
+	animation-play-state: paused;
+}
+
+.mars-marquee__item {
+	padding: 0 24px;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+@keyframes marsMarqueeScroll {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+/* ==========================================================================
+   3. БЛОКИ МОДЕЛЕЙ (ЛУКБУК) И БЛОКИ «АКТИВНАЯ ПРОДАЖА» (ТЕМАТИЧЕСКИЕ ПОЗИЦИИ)
+   ========================================================================== */
+
+/* Сетка моделей: 2 колонки на мобильных (2×2 = 4 фото) и 4 колонки на планшетах/ПК (1×4 = 4 фото), без пустых ячеек */
+.mars-lookbook__row--models {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mars-lookbook__slot {
+	position: relative;
+	aspect-ratio: 3 / 4;
+	background-color: var(--mars-card-gray);
+	border-right: var(--mars-border-width) solid var(--mars-border);
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	overflow: hidden;
+}
+
+.mars-lookbook__row--models .mars-lookbook__slot:nth-child(2n) {
+	border-right: 0;
+}
+
+.mars-lookbook__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 50%;
+	transition: transform 0.35s ease;
+}
+
+.mars-lookbook__slot:hover .mars-lookbook__img {
+	transform: scale(1.02);
+}
+
+/* Повторяющийся логотип MARS² поверх каждого слота моделей */
+.mars-lookbook__overlay-logo {
+	position: absolute;
+	z-index: 2;
+	padding: 14px;
+	pointer-events: none;
+	display: flex;
+}
+
+.mars-lookbook__overlay-logo svg {
+	width: 118px;
+	height: auto;
+}
+
+.mars-lookbook__slot--tone-white .mars-lookbook__overlay-logo {
+	color: var(--mars-white);
+}
+
+.mars-lookbook__slot--tone-black .mars-lookbook__overlay-logo {
+	color: var(--mars-text);
+}
+
+.mars-lookbook__slot--logo-center .mars-lookbook__overlay-logo {
+	inset: 0;
+	align-items: center;
+	justify-content: center;
+}
+
+.mars-lookbook__slot--logo-top-left .mars-lookbook__overlay-logo {
+	top: 0;
+	left: 0;
+}
+
+.mars-lookbook__slot--logo-top-right .mars-lookbook__overlay-logo {
+	top: 0;
+	right: 0;
+}
+
+.mars-lookbook__slot--logo-bottom-left .mars-lookbook__overlay-logo {
+	bottom: 24px;
+	left: 0;
+}
+
+.mars-lookbook__slot--logo-bottom-right .mars-lookbook__overlay-logo {
+	bottom: 24px;
+	right: 0;
+}
+
+.mars-lookbook__caption {
+	position: absolute;
+	left: 8px;
+	bottom: 8px;
+	z-index: 3;
+	padding: 2px 6px;
+	background-color: var(--mars-white);
+	border: var(--mars-border-width) solid var(--mars-border);
+	font-size: 0.625rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+/* Блок «Активная продажа» (в коде .mars-active-sale): 2×2 на мобильных, 1×4 на планшетах и ПК */
+.mars-active-sale__grid {
+	border-top: 0;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mars-active-sale__grid .mars-card:nth-child(2n) {
+	border-right: 0;
+}
+
+/* ==========================================================================
+   4. НИЖНЯЯ МОДУЛЬНАЯ СЕТКА ГЛАВНОЙ (БРЕНДЫ A-Z | НОВИНКИ | СДЭК + ПОДПИСКА)
+   ========================================================================== */
+
+.mars-home-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.mars-home-grid__brands {
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-home-grid__new {
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+}
+
+.mars-products-grid--home {
+	border-top: 0;
+}
+
+.mars-products-grid--home .mars-card:nth-child(2n) {
+	border-right: 0;
+}
+
+.mars-brands-widget--compact {
+	height: 100%;
+}
+
+/* Блок СДЭК в правой колонке */
+.mars-home-grid__sidebar {
+	display: flex;
+	flex-direction: column;
+}
+
+.mars-cdek-card {
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	display: flex;
+	flex-direction: column;
+}
+
+.mars-cdek-card__map {
+	position: relative;
+	height: 150px;
+	background-color: var(--mars-surface-gray);
+	border-bottom: var(--mars-border-width) solid var(--mars-border);
+	overflow: hidden;
+}
+
+.mars-cdek-card__map-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.mars-cdek-card__pin {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.mars-cdek-card__body {
+	padding: 12px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.mars-cdek-card__brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.9375rem;
+	letter-spacing: 0.04em;
+}
+
+.mars-cdek-card__dot {
+	width: 10px;
+	height: 10px;
+	background-color: var(--mars-text);
+	display: inline-block;
+}
+
+.mars-cdek-card__modes {
+	font-size: 0.75rem;
+}
+
+/* Синий блок (#0b2be0) «ПОДПИСКА НА ДРОПЫ» */
+.mars-subscribe {
+	padding: 16px 14px;
+	background-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	flex: 1;
+}
+
+.mars-subscribe__title {
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.mars-subscribe__form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.mars-subscribe__input-wrap {
+	display: flex;
+	align-items: stretch;
+	border: var(--mars-border-width) solid var(--mars-white);
+}
+
+.mars-subscribe__input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	padding: 8px 10px;
+	color: var(--mars-white);
+	font-size: 0.8125rem;
+}
+
+.mars-subscribe__input::placeholder {
+	color: rgba(255, 255, 255, 0.75);
+}
+
+.mars-subscribe__submit {
+	width: 38px;
+	border: 0;
+	border-left: var(--mars-border-width) solid var(--mars-white);
+	color: var(--mars-white);
+	font-weight: 700;
+	transition: background-color var(--mars-transition), color var(--mars-transition);
+}
+
+.mars-subscribe__submit:hover {
+	background-color: var(--mars-white);
+	color: var(--mars-accent-blue);
+}
+
+.mars-subscribe__consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 0.6875rem;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.mars-subscribe__consent input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 14px;
+	height: 14px;
+	min-width: 14px;
+	margin-top: 2px;
+	border: var(--mars-border-width) solid var(--mars-white);
+	background-color: transparent;
+	position: relative;
+}
+
+.mars-subscribe__consent input[type="checkbox"]:checked {
+	background-color: var(--mars-white);
+}
+
+.mars-subscribe__consent input[type="checkbox"]:checked::after {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 1px;
+	width: 4px;
+	height: 7px;
+	border-right: 1.5px solid var(--mars-accent-blue);
+	border-bottom: 1.5px solid var(--mars-accent-blue);
+	transform: rotate(45deg);
+}
+
+.mars-subscribe__consent a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.mars-subscribe__status {
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+/* ==========================================================================
+   АДАПТИВНЫЕ БРЕЙКПОИНТЫ: 768 / 1024 / 1440
+   ========================================================================== */
+
+@media (min-width: 768px) {
+	.mars-hero {
+		padding: 16px;
+	}
+
+	/* ПК и планшет (>= 768px): текст накладывается СПРАВА с тёмным градиентом справа налево */
+	.mars-hero__stage {
+		min-height: 520px;
+		height: 62vh;
+		max-height: 760px;
+		align-items: stretch;
+	}
+
+	.mars-hero__overlay {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: auto;
+		width: 46%;
+		max-width: 600px;
+		padding: 32px 32px 32px 96px;
+		justify-content: space-between;
+		background: linear-gradient(
+			270deg,
+			rgba(0, 0, 0, 0.90) 0%,
+			rgba(0, 0, 0, 0.72) 58%,
+			rgba(0, 0, 0, 0.25) 84%,
+			rgba(0, 0, 0, 0) 100%
+		);
+	}
+
+	.mars-hero__title {
+		font-size: 1.125rem;
+	}
+
+	.mars-hero__desc {
+		font-size: 0.8125rem;
+	}
+
+	/* Модели и Активная продажа: 4 колонки в ряд на планшетах и ПК без пустых ячеек */
+	.mars-lookbook__row--models,
+	.mars-active-sale__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.mars-lookbook__row--models .mars-lookbook__slot:nth-child(2n),
+	.mars-active-sale__grid .mars-card:nth-child(2n) {
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-lookbook__row--models .mars-lookbook__slot:nth-child(4n),
+	.mars-active-sale__grid .mars-card:nth-child(4n) {
+		border-right: var(--mars-border-width) solid transparent;
+	}
+
+	.mars-products-grid--home {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	/* Нижняя модульная сетка главной: 24% Бренды | 54% Новинки | 22% СДЭК+Подписка */
+	.mars-home-grid {
+		grid-template-columns: 24% 54% 22%;
+	}
+
+	.mars-home-grid__brands {
+		border-bottom: 0;
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-home-grid__new {
+		border-bottom: 0;
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-products-grid--home {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.mars-products-grid--home .mars-card:nth-child(2n) {
+		border-right: var(--mars-border-width) solid var(--mars-border);
+	}
+
+	.mars-products-grid--home .mars-card:nth-child(4n) {
+		border-right: var(--mars-border-width) solid transparent;
+	}
+}
+
+@media (min-width: 1440px) {
+	.mars-hero__stage {
+		height: calc(100vh - var(--mars-header-height) - var(--mars-marquee-height) - 32px);
+		max-height: 860px;
+	}
+
+	.mars-hero__overlay {
+		width: 40%;
+		max-width: 640px;
+		padding: 40px 40px 40px 110px;
+	}
+}
+
+/* --- FRONTEND-DESIGN: HERO ATMOSPHERE, CHOREOGRAPHY & ARCHIVE STAMP --- */
+
+/* Техническая координатная сетка поверх Hero-сцены */
+.mars-hero__stage::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	background-image:
+		linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+	background-size: 64px 64px;
+}
+
+/* Живой индикатор в кикере Hero */
+.mars-hero__kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mars-hero__kicker::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	background-color: var(--mars-accent-blue);
+	display: inline-block;
+	animation: marsPulseDot 2.2s steps(2, end) infinite;
+}
+
+@keyframes marsPulseDot {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.25; }
+}
+
+/* Ступенчатое появление Hero-элементов при загрузке */
+@keyframes marsHeroReveal {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.mars-hero__kicker {
+	animation: marsHeroReveal 0.45s var(--mars-ease-mechanical) both;
+}
+
+.mars-hero__title {
+	animation: marsHeroReveal 0.5s var(--mars-ease-mechanical) 0.08s both;
+}
+
+.mars-hero__desc {
+	animation: marsHeroReveal 0.5s var(--mars-ease-mechanical) 0.16s both;
+}
+
+.mars-hero__info-footer {
+	animation: marsHeroReveal 0.5s var(--mars-ease-mechanical) 0.24s both;
+}
+
+/* Фирменный синий акцент на CTA и маркизах */
+.mars-hero__cta {
+	background-color: var(--mars-accent-blue);
+	border-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.mars-hero__cta:hover {
+	background-color: var(--mars-white);
+	border-color: var(--mars-white);
+	color: var(--mars-text);
+}
+
+.mars-hero__cta-arrow {
+	display: inline-block;
+	transition: transform var(--mars-transition);
+}
+
+.mars-hero__cta:hover .mars-hero__cta-arrow {
+	transform: translate(2px, -2px);
+}
+
+.mars-marquee__item::after {
+	content: "■";
+	margin-left: 24px;
+	color: var(--mars-accent-blue);
+	font-size: 0.55rem;
+	vertical-align: middle;
+}
+
+/* Улучшенный отклик лукбук-слотов */
+.mars-lookbook__slot::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--mars-accent-blue);
+	opacity: 0;
+	pointer-events: none;
+	z-index: 4;
+	transition: opacity var(--mars-transition);
+}
+
+.mars-lookbook__slot:hover::after {
+	opacity: 1;
+}
+
+.mars-lookbook__slot:hover .mars-lookbook__caption {
+	background-color: var(--mars-accent-blue);
+	border-color: var(--mars-accent-blue);
+	color: var(--mars-white);
+}
+
+/* Синий импульс-точка в карточке СДЭК */
+.mars-cdek-card__dot {
+	background-color: var(--mars-accent-blue);
+}
